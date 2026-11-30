@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>喜閱洋洋・羊咩咩的新年圖書館</title>
+<style>
+:root{--red:#d62828;--gold:#f6b93b;--cream:#fff6e0;--green:#7bc67b;--ink:#4a2c1a;--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--cream);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+header{background:linear-gradient(#d62828,#b01e1e);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0;flex:1;line-height:1.25}header small{display:block;font-weight:400;opacity:.85;font-size:11px}
+.home-btn{background:var(--gold);border:0;border-radius:99px;padding:8px 14px;font-weight:700;color:var(--ink);cursor:pointer}
+.page{display:none;padding:14px;max-width:760px;margin:auto}.page.on{display:block}
+.hero{background:linear-gradient(#bfe8ff,#e8f8d4 70%,var(--green));border-radius:var(--r);padding:16px;text-align:center;border:3px solid var(--gold)}
+.hero .sheep{font-size:64px;animation:bob 2s infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.tile{background:#fff;border:3px solid var(--gold);border-radius:var(--r);padding:14px 8px;text-align:center;cursor:pointer;position:relative;font:inherit;color:inherit}
+.tile:active{transform:scale(.96)}.tile .ic{font-size:38px}.tile b{display:block;margin:4px 0 2px}.tile span{font-size:12px;opacity:.75}
+.tile.lock{filter:grayscale(.9);opacity:.7}.tag{position:absolute;top:6px;right:6px;background:var(--red);color:#fff;font-size:11px;border-radius:99px;padding:2px 8px}
+.card{background:#fff;border-radius:var(--r);padding:14px;border:2px solid #f0d9a0;margin:10px 0}
+.btn{background:var(--red);color:#fff;border:0;border-radius:99px;padding:11px 20px;font:700 16px inherit;cursor:pointer;margin:4px}
+.btn.alt{background:var(--gold);color:var(--ink)}.btn:disabled{opacity:.4}
+.cd{display:flex;gap:8px;justify-content:center;margin:10px 0}.cd div{background:var(--red);color:#fff;border-radius:12px;padding:8px 10px;min-width:62px}.cd b{font-size:28px;display:block}
+h2{margin:6px 0}.note{font-size:12px;opacity:.7}.center{text-align:center}
+.books{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:600px){.books{grid-template-columns:repeat(3,1fr)}}
+.bk{background:#fff;border-radius:12px;overflow:hidden;border:2px solid #f0d9a0}.bk .cv{height:110px;display:flex;align-items:center;justify-content:center;font-size:44px}.bk div.t{padding:8px;font-size:13px}
+.tabs button{border:2px solid var(--gold);background:#fff;border-radius:99px;padding:6px 14px;margin:2px;cursor:pointer;font:inherit}.tabs button.on{background:var(--gold);font-weight:700}
+.pbwrap{max-width:760px;margin:auto}#pbc{width:100%;display:block;background:#8bd17c;border-radius:12px;touch-action:none}
+.ctl{display:flex;justify-content:space-between;align-items:center;padding:12px 6px;touch-action:none;user-select:none}
+#joy{width:120px;height:120px;border-radius:50%;background:#0002;border:3px solid #0004;position:relative;touch-action:none}
+#knob{width:50px;height:50px;border-radius:50%;background:var(--red);position:absolute;left:30px;top:30px;pointer-events:none}
+#throw{width:110px;height:110px;border-radius:50%;background:var(--gold);border:4px solid var(--red);font:700 18px inherit;touch-action:none}
+.hud{display:flex;justify-content:space-between;font-weight:700;padding:6px 2px;font-size:14px}
+.lbl{display:inline-block;background:#fff;text-align:center;font:700 13px/1.25 monospace;padding:6px 10px;white-space:pre;min-width:70px;color:#000}
+.shelf{display:flex;gap:6px;overflow-x:auto;padding:10px;background:#a0693c;border-radius:12px}
+.shelf button{flex:0 0 68px;height:110px;border:0;border-radius:6px 6px 0 0;color:#fff;font:700 12px inherit;cursor:pointer;text-shadow:0 0 3px #000}
+.mem{display:grid;gap:8px;grid-template-columns:repeat(4,1fr)}.mc{aspect-ratio:1;border-radius:12px;border:2px solid var(--gold);background:var(--red);color:#fff;font-size:34px;cursor:pointer;display:flex;align-items:center;justify-content:center}.mc.up{background:#fff}.mc.ok{background:#e7ffe0;border-color:var(--green)}
+.slot{background:#2a0a0a;border:4px solid var(--gold);border-radius:20px;padding:18px;text-align:center;color:var(--gold)}
+.reels{display:flex;gap:10px;justify-content:center;margin:14px 0}.reel{width:84px;height:100px;background:#fff7e0;border-radius:12px;font-size:52px;display:flex;align-items:center;justify-content:center;border:3px solid var(--gold)}
+.sc{display:flex;flex-wrap:wrap;gap:8px}.sc .tile{flex:1 1 140px}
+#pcv{width:100%;max-width:360px;display:block;margin:8px auto;border-radius:12px;border:3px solid var(--gold)}
+select,input[type=text]{font:inherit;padding:8px;border-radius:10px;border:2px solid var(--gold);width:100%;margin:4px 0}
+</style></head><body>
+<header><div style="font-size:34px" id="hdSheep">🐑</div><h1>喜閱洋洋・羊咩咩的新年圖書館<small>The New Year Library Adventure</small></h1><button class="home-btn" onclick="location.hash='home'">🏠 首頁</button></header>
+
+<!-- ============ 首頁 ============ -->
+<section class="page" id="p-home">
+ <div class="hero"><div class="sheep" id="heroSheep">🐑</div><h2>歡迎來到羊咩咩的新年圖書館！</h2>
+ <div id="miniCd" style="font-weight:700;color:var(--red)"></div></div>
+ <div class="grid" id="tiles"></div>
+ <p class="note center">測試版 v1.0｜書籍、分類顏色、電子資源皆為示範資料，非北市圖正式資料</p>
+</section>
+
+<!-- ============ 1 倒數 ============ -->
+<section class="page" id="p-countdown"><div class="card center">
+ <div style="font-size:80px">🐑</div><h2 id="cdTitle">距離丁未羊年大年初一還有</h2>
+ <div class="cd" id="cdBox"></div><div id="cdDay" class="card" style="background:#fff3cf"></div></div></section>
+
+<!-- ============ 2/3 書展 ============ -->
+<section class="page" id="p-kids"><h2>🧸 兒童主題書展</h2><div class="tabs" id="tabK"></div><div class="books" id="bkK"></div></section>
+<section class="page" id="p-adult"><h2>🍵 成人主題書展</h2><div class="tabs" id="tabA"></div><div class="books" id="bkA"></div></section>
+
+<!-- ============ 4 Paperboy ============ -->
+<section class="page" id="p-paperboy"><h2>🚴 Paperboy 送書小快手</h2>
+ <div class="center"><button class="btn" onclick="pbStart(1)">第一關：分類名稱+號+顏色</button><button class="btn alt" onclick="pbStart(2)">第二關：看分類號</button><button class="btn" onclick="pbStart(3)">第三關：混合挑戰</button></div>
+ <div class="pbwrap"><div class="hud"><span id="pbS">分數 0</span><span id="pbL">剩 10 本</span></div>
+ <div class="card" id="pbCur" style="margin:4px 0;text-align:center">請選擇關卡開始</div>
+ <canvas id="pbc" width="800" height="600"></canvas>
+ <div class="ctl"><div id="joy"><div id="knob"></div></div><button id="throw">送書 📚</button></div>
+ <div id="pbMsg" class="card center">左手搖桿左右移動（也可用方向鍵／空白鍵）。搖桿偏左丟左側房屋、偏右丟右側房屋。</div></div>
+ <p class="note center">背景為提供的街景圖；分類房屋由程式以相同 3/4 等角視角繪製；分類名稱為中圖法十大類通則，顏色為示範配色，非北市圖正式規則。</p></section>
+
+<!-- ============ 5 上書 ============ -->
+<section class="page" id="p-shelf"><h2>📚 小小館員上書任務</h2>
+ <div class="card center" id="shBook"></div><div class="center" id="shTypes"></div>
+ <div id="shMsg" class="card center">按「開始」接收第一本書</div>
+ <div class="shelf" id="shRow"></div>
+ <div class="center"><button class="btn" onclick="shStart()">開始／重玩</button></div>
+ <p class="note center">步驟：①選書標類型 ②點選正確顏色的書架。書標樣式與索書號為示範，待提供正式規則。</p></section>
+
+<!-- ============ 6 翻牌 ============ -->
+<section class="page" id="p-memory"><h2>🧧 新年翻牌配對</h2><div class="gate card center" hidden></div>
+ <div class="game"><div class="center"><button class="btn" onclick="memStart(6)">簡單</button><button class="btn alt" onclick="memStart(8)">普通</button><button class="btn" onclick="memStart(10)">困難</button></div>
+ <div class="hud"><span id="mmT">時間 0 秒</span><span id="mmM">次數 0</span></div><div class="mem" id="mmB"></div><div id="mmW" class="card center" hidden></div></div></section>
+
+<!-- ============ 7 Slot ============ -->
+<section class="page" id="p-slot"><h2>🎰 新年 Slot Machine</h2><div class="gate card center" hidden></div>
+ <div class="game"><div class="slot"><div>福氣積分 <b id="slP" style="font-size:26px">100</b></div>
+ <div class="reels"><div class="reel">🐑</div><div class="reel">福</div><div class="reel">🧧</div></div>
+ <div id="slM" style="min-height:28px">按下按鈕，轉出新春好運！</div><button class="btn" id="slB" onclick="slSpin()">拉！(−10 積分)</button>
+ <div class="note" style="color:#fff8">純趣味積分，與金錢、下注、獎品無關</div></div></div></section>
+
+<!-- ============ 8 電子資源 ============ -->
+<section class="page" id="p-eres"><h2>🔌 新年不打烊！數位閱讀補給站</h2><p>休館期間也能讀！你現在想…</p><div class="sc" id="erS"></div><div class="card" id="erR">請先選擇一個情境</div></section>
+
+<!-- ============ 9 拍照 ============ -->
+<section class="page" id="p-photo"><h2>📸 羊年虛擬背景拍照打卡</h2><canvas id="pcv" width="480" height="640"></canvas>
+ <div class="card">背景：<select id="pBg"></select>相框：<select id="pFr"><option value="0">無</option><option value="1">金邊</option><option value="2">紅燈籠邊</option></select>
+ 祝福文字：<input type="text" id="pTx" value="羊羊得意 喜閱新年"><div class="center">
+ <button class="btn" onclick="camOn()">📷 開啟相機</button><button class="btn alt" id="snap" onclick="snapPic()" hidden>拍下來</button>
+ <label class="btn alt">🖼 選照片<input type="file" accept="image/*" hidden onchange="pickPic(this)"></label><button class="btn" onclick="dlPic()">⬇ 下載</button></div>
+ <video id="pv" playsinline muted hidden style="width:1px"></video>
+ <p class="note">照片只在本機處理、不會上傳。示範版以背景+相框合成（尚未自動去背）；iPhone 若沒自動下載，請長按圖片儲存。</p></div></section>
+
+<script>
+/* ================= 設定檔 CONFIG（日後只改這裡）================= */
+const CONFIG={
+ countdownTarget:"2027-02-06T00:00:00+08:00",              // 農曆正月初一（台灣時區）
+ newYearGames:{start:"2027-01-25T00:00:00+08:00",end:"2027-03-01T00:00:00+08:00"}, // 示範日期
+ previewState:null,   // 測試用：'before'|'open'|'after'；也可在網址加 ?state=open
+ /* 圖片素材：填入路徑（如 "img/sheep.png"）即取代 emoji；留空＝用內建示範圖 */
+ assets:{sheep:"",bike:"paperboy-bike.png",pbBg:"paperboy-bg.png",cardBack:""},
+ blessings:["今天的祝福：羊羊得意，閱讀順心！","閱讀驚喜：翻開一本沒讀過的繪本吧！","今天的祝福：喜氣洋洋，書香滿屋！","閱讀驚喜：找一本和『羊』有關的書。","今天的祝福：三羊開泰，好運來！","閱讀驚喜：把喜歡的一句話分享給朋友。","今天的祝福：新年新書，新的開始！"]
+};
+const A=CONFIG.assets,$=s=>document.querySelector(s),rnd=a=>a[Math.random()*a.length|0],shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const av=(k,e,sz=60)=>A[k]?`<img src="${A[k]}" style="height:${sz}px">`:e;
+const IM={};for(const k in A)if(A[k]){IM[k]=new Image();IM[k].src=A[k]}
+/* 中圖法十大類（顏色為示範） */
+const CATS=[["總類","000","#7f8c8d"],["哲學類","100","#8e44ad"],["宗教類","200","#e67e22"],["科學類","300","#27ae60"],["應用科學類","400","#2980b9"],["社會科學類","500","#c0392b"],["中國史地","600","#16a085"],["世界史地","700","#d35400"],["語言文學","800","#e84393"],["藝術類","900","#f1c40f"]].map(([n,no,c])=>({n,no,c}));
+
+/* ================= 首頁與路由 ================= */
+function nyState(){const s=new URLSearchParams(location.search).get('state')||CONFIG.previewState;if(s)return s;const n=Date.now();return n<+new Date(CONFIG.newYearGames.start)?'before':n>=+new Date(CONFIG.newYearGames.end)?'after':'open'}
+const PAGES=[["countdown","⏳","羊年倒數計時","大年初一倒數"],["kids","🧸","兒童主題書展","繪本與童書"],["adult","🍵","成人主題書展","精選好書"],["paperboy","🚴","Paperboy 送書小快手","學圖書分類"],["shelf","📚","小小館員上書任務","認識書標與書架"],["memory","🧧","新年翻牌配對","兒童新春限定",1],["slot","🎰","新年 Slot Machine","成人新春限定",1],["eres","🔌","新年不打烊！","數位閱讀補給站"],["photo","📸","羊年拍照打卡","虛擬背景相框"]];
+function renderTiles(){const st=nyState();$('#tiles').innerHTML=PAGES.map(([id,ic,n,d,ny])=>{const lk=ny&&st!=='open',tg=ny?(st==='before'?'即將開放':st==='after'?'已結束':'新春限定'):'';return`<button class="tile ${lk?'lock':''}" onclick="location.hash='${id}'">${tg?`<i class="tag">${tg}</i>`:''}<div class="ic">${lk&&st==='before'?'🔒':ic}</div><b>${n}</b><span>${d}</span></button>`}).join('')}
+const inits={countdown(){},paperboy(){PB.run=false;pbReset(1);pbDraw();$('#pbMsg').textContent='建議手機橫放。選一個關卡開始！'},shelf(){},memory:gate,slot:gate,eres(){},photo(){drawPic()},kids(){},adult(){}};
+function gate(){const id=location.hash.slice(1),p=$('#p-'+id),st=nyState();p.querySelector('.gate').hidden=st==='open';p.querySelector('.game').hidden=st!=='open';p.querySelector('.gate').innerHTML=st==='before'?'🔒 即將開放<br>農曆新年期間（'+new Date(CONFIG.newYearGames.start).toLocaleDateString('zh-TW')+' 起）開放，敬請期待！':'🧨 新春活動已結束，謝謝參與！'}
+function route(){PB.run=false;stopCam();const id=location.hash.slice(1)||'home';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));window.scrollTo(0,0);if(id==='home')renderTiles();else inits[id]&&inits[id]()}
+addEventListener('hashchange',route);
+
+/* ================= 1 倒數 ================= */
+function tick(){const d=+new Date(CONFIG.countdownTarget)-Date.now();
+ if(d<=0){$('#cdTitle').textContent='🎉 新春快樂！羊年大吉！';$('#cdBox').innerHTML='';$('#cdDay').textContent='恭喜發財，閱讀順心，圖書館陪你過好年！';$('#miniCd').textContent='🎊 新春快樂！';return}
+ const D=d/864e5|0,H=d/36e5%24|0,M=d/6e4%60|0,S=d/1e3%60|0;
+ $('#cdBox').innerHTML=[[D,'天'],[H,'時'],[M,'分'],[S,'秒']].map(([v,u])=>`<div><b>${v}</b>${u}</div>`).join('');
+ $('#cdDay').textContent=CONFIG.blessings[(new Date().getDate())%CONFIG.blessings.length];$('#miniCd').textContent=`距離大年初一還有 ${D} 天 ${H} 時 ${M} 分`}
+setInterval(tick,1000);
+
+/* ================= 2/3 書展（示範資料）================= */
+const EXPO={K:{cats:["新年節慶","動物朋友","幻想冒險"],ic:["🧧","🐑","🦄"],list:[["羊咩咩過新年","示範作者A"],["紅包裡的秘密","示範作者B"],["燈籠會說話","示範作者C"],["草原上的小羊","示範作者D"],["森林圖書館","示範作者E"],["飛天書本","示範作者F"]]},
+ A:{cats:["生活品味","旅行閱讀","職場成長"],ic:["🍵","🧳","💼"],list:[["慢享新年","示範作者G"],["一本書的旅行","示範作者H"],["年後轉職指南","示範作者I"],["團圓餐桌","示範作者J"],["微型旅行","示範作者K"],["新年新習慣","示範作者L"]]}};
+function expo(k){const E=EXPO[k];E.cur=0;const draw=()=>{$('#tab'+k).innerHTML=E.cats.map((c,i)=>`<button class="${i==E.cur?'on':''}" data-i="${i}">${E.ic[i]} ${c}</button>`).join('');
+ $('#bk'+k).innerHTML=E.list.filter((_,i)=>i%3==E.cur).concat(E.list.filter((_,i)=>i%3!=E.cur).slice(0,1)).map(([t,a],i)=>`<div class="bk"><div class="cv" style="background:hsl(${(i*70+E.cur*40)%360},70%,85%)">${E.ic[E.cur]}</div><div class="t"><b>${t}</b><br>${a}<br><span class="note">簡介：這是示範簡介文字，之後替換。<br>推薦：示範推薦語。</span></div></div>`).join('')};
+ $('#tab'+k).onclick=e=>{if(e.target.dataset.i){E.cur=+e.target.dataset.i;draw()}};draw()}
+expo('K');expo('A');
+
+/* ================= 4 Paperboy（等角視角：背景圖＋程式繪製的3/4視角分類房屋）================= */
+const PB={run:false,stick:0,dir:1,p:0,f:0};
+const PA=[450,321]; // 玩家在畫面上的位置（對應背景圖的馬路中線）
+const pr=(s,B,a,b,z)=>[PA[0]+s+B+a+b,PA[1]-.47*(s+a)+.47*(B+b)-z]; // 道路座標→畫面（沿路方向 (1,-.47)、橫向 (1,.47)）
+const shade=(h,k)=>{const n=parseInt(h.slice(1),16);return`rgb(${(n>>16)*k|0},${(n>>8&255)*k|0},${(n&255)*k|0})`};
+function pbReset(lv){const n=[3,4,6][lv-1];Object.assign(PB,{lv,cs:CATS.slice(0,n),run:false,hs:[],bk:[],sc:0,left:10,p:0,f:0,sp:[2.2,2.8,3.6][lv-1]});
+ for(let s=-300;s<=650;s+=260)PB.hs.push({side:-1,B:-185,s,c:rnd(PB.cs)},{side:1,B:185,s:s+130,c:rnd(PB.cs)});pbPick()}
+function pbStart(lv){pbReset(lv);PB.run=true;$('#pbMsg').textContent='出發！搖桿偏左丟左側房屋、偏右丟右側房屋';cancelAnimationFrame(PB.raf);pbLoop()}
+function pbPick(){const v=PB.hs.filter(h=>h.s>-60&&h.s<430&&!h.d);PB.cur=rnd((v.length?v:PB.hs).map(h=>h.c))}
+function pbHud(){const c=PB.cur;$('#pbS').textContent='分數 '+PB.sc;$('#pbL').textContent='剩 '+PB.left+' 本';
+ $('#pbCur').innerHTML=PB.lv==1?`📖 這本書：<b style="color:${c.c}">${c.n} ${c.no}</b> <span style="background:${c.c};padding:0 14px;border-radius:6px">&nbsp;</span>`:`📖 這本書的分類號：<b style="font-size:22px">${c.no}</b>`}
+function pbThrow(){if(!PB.run||!PB.left)return;PB.left--;PB.bk.push({lat:PB.p,s:0,dir:PB.dir,c:PB.cur});pbPick()}
+function pbStep(){PB.f++;PB.hs.forEach(h=>{h.s-=PB.sp;if(h.sh)h.sh--});PB.hs=PB.hs.filter(h=>h.s>-560);
+ [-1,1].forEach(sd=>{if(!PB.hs.some(h=>h.side==sd&&h.s>390))PB.hs.push({side:sd,B:sd*185,s:650,c:rnd(PB.cs)})});
+ if(PB.left&&!PB.hs.some(h=>!h.d&&h.s>-60&&h.s<430&&h.c===PB.cur))pbPick();
+ if(Math.abs(PB.stick)>.3)PB.dir=PB.stick<0?-1:1;PB.p=Math.max(-45,Math.min(45,PB.p+PB.stick*3));
+ PB.bk.forEach(b=>{b.lat+=b.dir*7;b.s+=1.5;if(Math.abs(b.lat)>=145){b.dead=1;const h=PB.hs.find(h=>h.side==b.dir&&!h.d&&Math.abs(h.s-b.s)<62);
+  if(h&&h.c===b.c){h.d=1;PB.sc+=10;$('#pbMsg').textContent='✅ 送對了！+10'}
+  else if(h){h.sh=18;$('#pbMsg').textContent=`❌ 這是 ${h.c.n}（${h.c.no}）的房子，這本書是 ${b.c.n}（${b.c.no}）喔！`}
+  else $('#pbMsg').textContent='💨 沒丟中房子，再試一次'}});
+ PB.bk=PB.bk.filter(b=>!b.dead)}
+function pbHouse(x,h){const L=55,D=40,H=44,R=26,c=h.c.c,B=h.B+(h.sh?(h.sh%4<2?4:-4):0),P=(a,b,z)=>pr(h.s,B,a,b,z),d=shade(c,.75);
+ const poly=(p,f)=>{x.beginPath();p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.closePath();x.fillStyle=f;x.fill();x.lineWidth=1.5;x.strokeStyle='#2b1a10';x.stroke()};
+ poly([P(-L,D,0),P(L,D,0),P(L,D,H),P(-L,D,H)],c);           // 右前牆
+ poly([P(-L,-D,0),P(-L,D,0),P(-L,D,H),P(-L,-D,H)],d);       // 左側牆
+ poly([P(-L,-D,H),P(-L,D,H),P(-L,0,H+R)],d);                // 山牆
+ poly([P(-L-6,D+6,H),P(L+6,D+6,H),P(L+6,0,H+R),P(-L-6,0,H+R)],'#4a3b36'); // 屋頂
+ [-.55,-.1].forEach(a=>poly([P(a*L-9,D,14),P(a*L+9,D,14),P(a*L+9,D,32),P(a*L-9,D,32)],'#cfe8ff'));
+ poly([P(.45*L,D,0),P(.7*L,D,0),P(.7*L,D,26),P(.45*L,D,26)],'#5a2d0c');
+ poly([P(-L,-12,14),P(-L,12,14),P(-L,12,32),P(-L,-12,32)],'#cfe8ff');
+ const t=P(0,0,H+R+20),lab=h.d?'✔':(PB.lv==1?h.c.n+' '+h.c.no:h.c.no);x.font='bold 15px sans-serif';x.textAlign='center';const w=x.measureText(lab).width+16;
+ x.fillStyle=h.d?'#2ecc71':'#fff';x.strokeStyle=c;x.lineWidth=3;x.beginPath();x.roundRect(t[0]-w/2,t[1]-12,w,24,8);x.fill();x.stroke();x.fillStyle=h.d?'#fff':'#222';x.fillText(lab,t[0],t[1]+5)}
+function pbDraw(){const x=$('#pbc').getContext('2d'),bg=IM.pbBg;x.clearRect(0,0,800,600);
+ if(bg&&bg.complete&&bg.naturalWidth)x.drawImage(bg,168,0,1008,756,0,0,800,600);
+ else{x.fillStyle='#8bd17c';x.fillRect(0,0,800,600);x.fillStyle='#777';x.beginPath();[[-900,-68],[900,-68],[900,68],[-900,68]].forEach(([t,w],i)=>{const q=pr(t,w,0,0,0);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.fill()}
+ const side=sd=>PB.hs.filter(h=>h.side==sd).sort((a,b)=>b.s-a.s);
+ side(-1).forEach(h=>pbHouse(x,h));
+ const q=pr(0,PB.p,0,0,0),im=IM.bike,bob=Math.sin(PB.f/3)*1.5;x.fillStyle='#0003';x.beginPath();x.ellipse(q[0],q[1]+26,26,8,0,0,7);x.fill();
+ if(im&&im.complete&&im.naturalWidth)x.drawImage(im,q[0]-32,q[1]-44+bob,63,69);else{x.font='40px sans-serif';x.textAlign='center';x.fillText('🚴',q[0],q[1]+bob)}
+ PB.bk.forEach(b=>{const e=pr(b.s,b.lat,0,0,16+26*Math.sin(Math.min(1,Math.abs(b.lat)/150)*Math.PI));x.font='22px sans-serif';x.textAlign='center';x.fillText('📕',e[0],e[1])});
+ side(1).forEach(h=>pbHouse(x,h));pbHud()}
+function pbLoop(){if(!PB.run)return;pbStep();pbDraw();if(!PB.left&&!PB.bk.length){PB.run=false;$('#pbMsg').innerHTML=`🎉 本關完成！得分 ${PB.sc} / 100`;return}PB.raf=requestAnimationFrame(pbLoop)}
+(function(){const j=$('#joy'),k=$('#knob');const mv=e=>{const r=j.getBoundingClientRect(),dx=Math.max(-45,Math.min(45,e.clientX-r.left-60));PB.stick=dx/45;k.style.transform=`translate(${dx}px,0)`};
+ j.onpointerdown=e=>{j.setPointerCapture(e.pointerId);mv(e)};j.onpointermove=e=>{if(j.hasPointerCapture(e.pointerId))mv(e)};j.onpointerup=j.onpointercancel=()=>{PB.stick=0;k.style.transform=''};
+ $('#throw').onpointerdown=e=>{e.preventDefault();pbThrow()};
+ addEventListener('keydown',e=>{if(e.key==='ArrowLeft')PB.stick=-1;if(e.key==='ArrowRight')PB.stick=1;if(e.key===' '){e.preventDefault();pbThrow()}});addEventListener('keyup',e=>{if(e.key.startsWith('Arrow'))PB.stick=0})})();
+if(IM.pbBg)IM.pbBg.onload=()=>{if(!PB.run&&PB.hs)pbDraw()};if(IM.bike)IM.bike.onload=()=>{if(!PB.run&&PB.hs)pbDraw()};
+
+/* ================= 5 上書任務（示範書標）================= */
+const TYPES={adult:"成人圖書",child:"兒童圖書（J）",pre:"學齡前（++）",ref:"參考書（R）"};
+const SH={n:0,sc:0};
+function lblHtml(b){const c=b.c.c,no=b.c.no,m=b.c.no[0]+'23';
+ if(b.t==='adult')return`<span class="lbl" style="border:5px solid ${c}">${no}\n${m}</span>`;
+ const pre={child:'J',pre:'++',ref:'R'}[b.t];return`<span class="lbl" style="border:1px solid #999;border-bottom:10px solid ${c}">${pre}\n${no}\n${m}</span>`}
+function shStart(){SH.n=0;SH.sc=0;$('#shRow').innerHTML=CATS.map((c,i)=>`<button style="background:${c.c}" onclick="shPlace(${i})">${c.no}<br>${c.n}</button>`).join('');shNext()}
+function shNext(){if(SH.n>=5){$('#shBook').innerHTML='';$('#shTypes').innerHTML='';$('#shMsg').innerHTML=`🎉 過關！答對 ${SH.sc} / 5 本，小小館員好棒！`;return}
+ SH.b={t:rnd(Object.keys(TYPES)),c:rnd(CATS)};SH.ok=0;$('#shBook').innerHTML='待上架：'+lblHtml(SH.b);
+ $('#shTypes').innerHTML=Object.entries(TYPES).map(([k,v])=>`<button class="btn alt" onclick="shType('${k}')">${v}</button>`).join('');$('#shMsg').textContent='① 這是哪一種書標？'}
+function shType(k){if(k===SH.b.t){SH.ok=1;$('#shMsg').textContent='✅ 沒錯！② 點選顏色正確的書架'}else{$('#shMsg').textContent='❌ 再看看：J / ++ / R 前綴與顏色位置（四邊框或底部）'}}
+function shPlace(i){if(!SH.b)return;if(!SH.ok){$('#shMsg').textContent='先辨識書標類型喔！';return}
+ if(CATS[i]===SH.b.c){SH.sc++;SH.n++;$('#shMsg').textContent='✅ 上架成功！';setTimeout(shNext,700)}else $('#shMsg').textContent=`❌ 書標顏色是 ${SH.b.c.no}（${SH.b.c.n}）的顏色，再找找看`}
+
+/* ================= 6 翻牌 ================= */
+const FACE=["🐑","🧧","🏮","📜","📚","🎋","🍊","🎆","🪭","🥟"],MM={};
+function memStart(n){clearInterval(MM.t);Object.assign(MM,{open:[],m:0,s:0,found:0,n,lock:0});$('#mmW').hidden=true;
+ $('#mmB').innerHTML=shuf([...FACE.slice(0,n),...FACE.slice(0,n)]).map((f,i)=>`<div class="mc" data-f="${f}" onclick="memFlip(this)">${A.cardBack?`<img src="${A.cardBack}" width="100%">`:'🐑'}</div>`).join('');
+ MM.t=setInterval(()=>{$('#mmT').textContent='時間 '+(++MM.s)+' 秒'},1000);$('#mmM').textContent='次數 0';$('#mmT').textContent='時間 0 秒'}
+function memFlip(e){if(MM.lock||e.classList.contains('up')||e.classList.contains('ok'))return;e.classList.add('up');e.textContent=e.dataset.f;MM.open.push(e);
+ if(MM.open.length==2){MM.m++;$('#mmM').textContent='次數 '+MM.m;const[a,b]=MM.open;
+  if(a.dataset.f===b.dataset.f){a.classList.add('ok');b.classList.add('ok');MM.open=[];if(++MM.found==MM.n){clearInterval(MM.t);const w=$('#mmW');w.hidden=false;w.innerHTML=`🎉 完成！用了 ${MM.m} 次、${MM.s} 秒。新年快樂！`}}
+  else{MM.lock=1;setTimeout(()=>{[a,b].forEach(c=>{c.classList.remove('up');c.textContent='🐑'});MM.open=[];MM.lock=0},800)}}}
+
+/* ================= 7 Slot ================= */
+const SYM=["🐑","福","🧧","🏮","📚"],SL={p:100,busy:0};
+function slSpin(){if(SL.busy||SL.p<10)return;SL.busy=1;SL.p-=10;$('#slP').textContent=SL.p;$('#slB').disabled=true;$('#slM').textContent='轉轉轉…';
+ const R=[...document.querySelectorAll('.reel')],res=[];R.forEach((r,i)=>{const iv=setInterval(()=>r.textContent=rnd(SYM),70);setTimeout(()=>{clearInterval(iv);const s=rnd(SYM);r.textContent=s;res[i]=s;
+  if(i==2){let m='再接再厲，下一把更旺！',g=0;if(res[0]==res[1]&&res[1]==res[2]){g=res[0]=='福'?200:100;m=`🎊 三個「${res[0]}」！新春大吉，+${g} 積分`}else if(new Set(res).size==2){g=20;m='✨ 兩個相同，小有喜氣！+20 積分'}
+   SL.p+=g;if(SL.p<10){SL.p=100;m+='（積分已補充）'}$('#slP').textContent=SL.p;$('#slM').textContent=m;SL.busy=0;$('#slB').disabled=false}},900+i*500)})}
+
+/* ================= 8 電子資源（示範）================= */
+const ER={"🏠 在家想看書":["電子書","示範：在家用手機或平板借閱電子書，不必出門。"],"🚗 返鄉途中想聽故事":["電子有聲書","示範：路上用耳機聽有聲書（請搭乘時注意安全）。"],"📰 想看新聞":["電子報紙","示範：瀏覽各大報紙最新電子版。"],"📖 想看雜誌":["電子雜誌","示範：翻閱生活、旅遊、科普等電子雜誌。"],"🔍 想查專業資料":["電子資料庫","示範：查找期刊、論文與專業資料。"]};
+$('#erS').innerHTML=Object.keys(ER).map(k=>`<button class="tile" onclick="erShow('${k}')"><b>${k}</b></button>`).join('');
+function erShow(k){const[n,d]=ER[k];$('#erR').innerHTML=`<h3>${n}</h3><p>${d}</p><a class="btn" href="#" onclick="return false">前往 ${n}（佔位連結）</a><p class="note">正式網址待提供後替換。</p>`}
+
+/* ================= 9 拍照 ================= */
+const BG=[["紅燈籠夜",["#7a0c1a","#d62828"],"🏮"],["金羊草原",["#a8e6a1","#fff1b0"],"🐑"],["書海星空",["#1b2a5c","#6a4cb0"],"📚"]];
+$('#pBg').innerHTML=BG.map((b,i)=>`<option value="${i}">${b[0]}</option>`).join('');['pBg','pFr','pTx'].forEach(i=>$('#'+i).oninput=()=>drawPic());
+let PH=null,stream=null;
+function drawPic(){const c=$('#pcv'),x=c.getContext('2d'),b=BG[$('#pBg').value],fr=$('#pFr').value;const g=x.createLinearGradient(0,0,0,640);g.addColorStop(0,b[1][0]);g.addColorStop(1,b[1][1]);x.fillStyle=g;x.fillRect(0,0,480,640);
+ x.font='60px sans-serif';x.textAlign='center';[[50,70],[430,70],[50,600],[430,600]].forEach(([a,y])=>x.fillText(b[2],a,y));
+ x.save();x.beginPath();x.roundRect(50,110,380,400,24);x.clip();x.fillStyle='#fff8';x.fillRect(50,110,380,400);
+ const s=stream&&$('#pv').videoWidth?$('#pv'):PH;if(s){const w=s.videoWidth||s.width,h=s.videoHeight||s.height,k=Math.max(380/w,400/h);x.drawImage(s,240-w*k/2,310-h*k/2,w*k,h*k)}else{x.font='20px sans-serif';x.fillStyle='#333';x.fillText('請拍照或選擇照片',240,310)}x.restore();
+ if(fr!=0){x.lineWidth=12;x.strokeStyle=fr==1?'#f6b93b':'#d62828';x.beginPath();x.roundRect(50,110,380,400,24);x.stroke()}
+ x.fillStyle='#fff';x.strokeStyle='#0008';x.lineWidth=5;x.font='bold 30px sans-serif';const t=$('#pTx').value;x.strokeText(t,240,570);x.fillText(t,240,570);
+ x.font='16px sans-serif';x.fillText('喜閱洋洋・羊咩咩的新年圖書館',240,610)}
+async function camOn(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});const v=$('#pv');v.srcObject=stream;await v.play();$('#snap').hidden=false;PH=null;(function l(){if(stream){drawPic();requestAnimationFrame(l)}})()}catch(e){alert('無法開啟相機（需授權且使用 https）。可改用「選照片」。')}}
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function snapPic(){const v=$('#pv'),c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);PH=c;stopCam();$('#snap').hidden=true;drawPic()}
+function pickPic(i){const f=i.files[0];if(!f)return;stopCam();const im=new Image();im.onload=()=>{PH=im;drawPic()};im.src=URL.createObjectURL(f)}
+function dlPic(){$('#pcv').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='羊年打卡.png';a.click()})}
+
+/* ================= 啟動 ================= */
+$('#hdSheep').innerHTML=av('sheep','🐑',34);$('#heroSheep').innerHTML=av('sheep','🐑',80);tick();route();
+</script></body></html>
